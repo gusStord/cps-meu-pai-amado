@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making Off — Bastidores do Projeto</title>
+  
+  <!-- Google Fonts: Roboto e Roboto Slab (Padrão CPS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100;300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome (Padrão CPS) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" type="text/css" media="all">
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Cores Institucionais CPS */
+      --cps-primary: #B20000;
+      --cps-primary-hover: #8B0000;
+      --cps-secondary: #005C6D;
+      --cps-secondary-hover: #004854;
+      
+      --cps-text: #666666;
+      --cps-text-dark: #333333;
+      --cps-bg: #f8f8f8;
+      --cps-border: #E0E0E0;
+      --cps-shadow: 0px 0px 10px 0px rgba(0,0,0,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      background-color: var(--cps-bg);
+      color: var(--cps-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Roboto Slab', serif;
+      color: var(--cps-primary);
+      font-weight: 400;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(90deg, #ffffff 0%, #ffffff 25%, var(--cps-primary) 80%, var(--cps-primary) 100%);
+      box-shadow: var(--cps-shadow);
+      padding: 15px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { display: flex; align-items: center; }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { font-family: 'Roboto', sans-serif; font-size: 16px; font-weight: 500; color: #ffffff; text-decoration: none; transition: color 0.3s ease; }
+    nav a:hover { color: #f0f0f0; }
+
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--cps-primary); font-size: 24px; cursor: pointer; }
+
+    /* ── CONTAINER PRINCIPAL ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── SEÇÃO HERO (MAKING OFF) ── */
+    .hero-making-off {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('WhatsApp Image 2026-05-18 at 08.55.35.jpeg') center/cover no-repeat;
+      border-bottom: 1px solid var(--cps-border);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--cps-secondary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow i { color: var(--cps-primary); }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--cps-primary);
+    }
+
+    .hero-title em { font-style: italic; font-weight: 300; color: var(--cps-secondary); }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--cps-text-dark);
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-weight: 400;
+    }
+
+    /* ── UTILITÁRIOS & COMPONENTES ── */
+    .section-padding { padding: 80px 0; }
+    .section-title { font-size: 36px; margin-bottom: 10px; text-align: center; }
+    .section-subtitle { text-align: center; margin-bottom: 50px; font-size: 18px; }
+    
+    .center-divisor { display: flex; justify-content: center; width: 100%; }
+    .titulo-divisor {
+      background-color: var(--cps-primary);
+      width: 60px;
+      height: 4px;
+      display: inline-block;
+      margin-bottom: 30px;
+      border-radius: 2px;
+    }
+    .titulo-divisor.secondary { background-color: var(--cps-secondary); }
+
+    .btn-cps {
+      display: inline-block;
+      background-color: var(--cps-primary);
+      color: #ffffff !important;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 15px 30px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-cps:hover { background-color: var(--cps-primary-hover); }
+
+    /* ── BASTIDORES & HUMOR CARDS ── */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card_item {  
+      background: #fff;
+      box-shadow: var(--cps-shadow);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 4px solid var(--cps-primary);
+    }
+
+    .card_item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .card_item.blue-border { border-top-color: var(--cps-secondary); }
+
+    .card_icon_header {
+      color: var(--cps-primary);
+      padding: 30px 30px 10px;
+      text-align: center;
+      font-size: 40px;
+    }
+    .card_item.blue-border .card_icon_header { color: var(--cps-secondary); }
+
+    .card_conteudo { padding: 0 25px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .card_item-titulo {
+      margin: 15px 0;
+      font-family: "Roboto Slab", serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--cps-primary);
+      line-height: 1.3;
+    }
+    .card_item.blue-border .card_item-titulo { color: var(--cps-secondary); }
+
+    .card_item-texto { font-size: 15px; flex-grow: 1; }
+
+    /* ── GALERIA DE FOTOS (GRID) ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: var(--cps-shadow);
+      height: 250px;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item::after {
+      content: '\f00e';
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(178, 0, 0, 0.6); /* Cor primary translúcida */
+      color: white;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* Modal Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 90%; border-radius: 4px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 30px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .lightbox-close:hover { color: var(--cps-primary); }
+
+    /* ── CURIOSIDADES (STATS) ── */
+    .stats-section {
+      background-color: var(--cps-secondary);
+      color: white;
+      padding: 80px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 4px;
+      transition: transform 0.3s;
+    }
+    .stat-box:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.15); }
+
+    .stat-number {
+      font-family: 'Roboto Slab', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── FRASES MARCANTES ── */
+    .quotes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quote-box {
+      background: #ffffff;
+      padding: 30px;
+      box-shadow: var(--cps-shadow);
+      border-radius: 4px;
+      border-left: 6px solid var(--cps-primary);
+      position: relative;
+    }
+
+    .quote-box.blue { border-left-color: var(--cps-secondary); }
+
+    .quote-box i {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 24px;
+      color: #E0E0E0;
+    }
+
+    .quote-text {
+      font-family: 'Roboto Slab', serif;
+      font-size: 20px;
+      color: var(--cps-text-dark);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .quote-author { font-size: 14px; color: var(--cps-text); font-weight: 500; text-transform: uppercase; }
+
+    /* ── ENCERRAMENTO ── */
+    .callout {
+      background-color: var(--cps-primary);
+      color: #ffffff;
+      padding: 80px 20px;
+      text-align: center;
+      border-top: 4px solid var(--cps-secondary);
+    }
+
+    .callout h2 { color: #ffffff; font-size: 36px; margin-bottom: 20px; }
+    .callout p { font-size: 18px; color: rgba(255,255,255,0.9); max-width: 700px; margin: 0 auto 30px; }
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: #ffffff !important;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 15px 30px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid #ffffff;
+    }
+    .btn-outline:hover { background-color: #ffffff; color: var(--cps-primary) !important; }
+
+    /* ── FOOTER ── */
+    footer { background-color: #ffffff; border-top: 1px solid var(--cps-border); padding: 40px 0; text-align: center; }
+    .footer-logo { margin-bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+    .footer-text { font-size: 14px; color: var(--cps-text); }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 768px) {
+      header { padding: 15px 20px; }
+      .mobile-menu-btn { display: block; }
+      nav { display: none; }
+      .hero-title { font-size: 36px; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="index.html" class="logo" style="gap: 20px;">
+    <img src="./Guia de estilo Site CPS _ Componentes em HTML_files/logo-cps-2022.svg" alt="Centro Paula Souza" style="height: 80px; width: auto;">
+    <img src="etec_ra_metropolitana_sp_capital_parte01_dra_maria_augusta_saraiva_cor.png" alt="Etec Dra. Maria Augusta Saraiva" style="height: 80px; width: auto;">
+  </a>
+  <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+  <nav id="navbar">
+    <a href="index.html">Voltar ao Projeto</a>
+    <a href="#bastidores">Bastidores</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#curiosidades">Curiosidades</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-making-off">
+  <div class="container">
+    <p class="hero-eyebrow"><i class="fa-solid fa-clapperboard"></i> Área Exclusiva</p>
+    <h1 class="hero-title">Making Off — <em>Bastidores do Projeto</em></h1>
+    <p class="hero-desc">Nem tudo foram flores (nem café suficiente), mas chegamos até aqui. Conheça o lado humano, as risadas e os desafios por trás do nosso trabalho.</p>
+    <a href="#bastidores" class="btn-cps">
+      Espiar os bastidores <i class="fa-solid fa-arrow-down" style="margin-left: 8px;"></i>
+    </a>
+  </div>
+</section>
+
+<!-- COMO TUDO COMEÇOU -->
+<section class="section-padding" style="background: #ffffff;" id="origem">
+  <div class="container">
+    <h2 class="section-title">Como tudo começou</h2>
+    <div class="center-divisor"><span class="titulo-divisor secondary"></span></div>
+    
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 18px; margin-bottom: 20px;">
+        O projeto nasceu de uma simples ideia (e talvez de uma leve obrigação acadêmica), mas rapidamente se transformou em noites sem dormir, chamadas de vídeo infindáveis e uma parceria incrível.
+      </p>
+      <img src="WhatsApp Image 2026-05-18 at 08.55.35 (1).jpeg" alt="Origem do projeto" style="width: 100%; border-radius: 4px; box-shadow: var(--cps-shadow); margin-top: 20px;">
+    </div>
+  </div>
+</section>
+
+<!-- BASTIDORES (HUMOR) -->
+<section class="section-padding" id="bastidores">
+  <div class="container">
+    <h2 class="section-title">A Realidade do Projeto</h2>
+    <div class="center-divisor"><span class="titulo-divisor"></span></div>
+    <p class="section-subtitle">Aquelas verdades que não colocamos na apresentação oficial.</p>
+
+    <div class="groups-grid">
+      <div class="card_item">
+        <div class="card_icon_header"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="card_conteudo">
+          <h3 class="card_item-titulo">A Reunião Infinita</h3>
+          <p class="card_item-texto">"Vamos fazer uma call rápida de 10 minutos para alinhar." — Três horas depois, estávamos discutindo o sentido da vida e esquecendo do código.</p>
+        </div>
+      </div>
+
+      <div class="card_item blue-border">
+        <div class="card_icon_header"><i class="fa-solid fa-user-astronaut"></i></div>
+        <div class="card_conteudo">
+          <h3 class="card_item-titulo">O Especialista "Deixa Comigo"</h3>
+          <p class="card_item-texto">Aquele momento em que alguém assume a responsabilidade total e volta no dia seguinte dizendo: "Gente, não funcionou."</p>
+        </div>
+      </div>
+
+      <div class="card_item">
+        <div class="card_icon_header"><i class="fa-solid fa-bug"></i></div>
+        <div class="card_conteudo">
+          <h3 class="card_item-titulo">A Batalha dos Bugs</h3>
+          <p class="card_item-texto">Quando a formatação do CSS decide ter vontade própria e um botão resolve ir passar as férias no rodapé da página.</p>
+        </div>
+      </div>
+
+      <div class="card_item blue-border">
+        <div class="card_icon_header"><i class="fa-solid fa-mug-hot"></i></div>
+        <div class="card_conteudo">
+          <h3 class="card_item-titulo">Combustível Oficial</h3>
+          <p class="card_item-texto">Sem café e determinação (e uma dose leve de desespero por causa do prazo), esse projeto não estaria online hoje.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA DE FOTOS -->
+<section class="section-padding" style="background: #ffffff;" id="galeria">
+  <div class="container">
+    <h2 class="section-title">Galeria de Memórias</h2>
+    <div class="center-divisor"><span class="titulo-divisor secondary"></span></div>
+    <p class="section-subtitle">Registros visuais do processo criativo e técnico.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (3).jpeg" alt="Bastidores 1"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (4).jpeg" alt="Bastidores 2"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (5).jpeg" alt="Bastidores 3"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (6).jpeg" alt="Bastidores 4"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (7).jpeg" alt="Bastidores 5"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (8).jpeg" alt="Bastidores 6"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (9).jpeg" alt="Bastidores 7"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (10).jpeg" alt="Bastidores 8"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (11).jpeg" alt="Bastidores 9"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="WhatsApp Image 2026-05-18 at 08.55.35 (12).jpeg" alt="Bastidores 10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img id="lightbox-img" src="" alt="Imagem ampliada">
+</div>
+
+<!-- CURIOSIDADES (STATS) -->
+<section class="stats-section" id="curiosidades">
+  <div class="container">
+    <h2 style="text-align: center; color: white; font-size: 36px; margin-bottom: 50px;">Curiosidades do Projeto</h2>
+    
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">+1.240</div>
+        <div class="stat-label">Mensagens no Grupo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">42</div>
+        <div class="stat-label">Xícaras de Café</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">14</div>
+        <div class="stat-label">Ideias Descartadas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">02:30<span style="font-size:24px">AM</span></div>
+        <div class="stat-label">Pico de Produtividade</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+      <img src="WhatsApp Image 2026-05-18 at 08.55.35 (2).jpeg" alt="Curiosidades" style="max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+    </div>
+  </div>
+</section>
+
+<!-- FRASES MARCANTES -->
+<section class="section-padding" style="background: #f8f8f8;">
+  <div class="container">
+    <h2 class="section-title">O Mural das Frases Célebres</h2>
+    <div class="center-divisor"><span class="titulo-divisor"></span></div>
+    
+    <div class="quotes-container">
+      <div class="quote-box">
+        <i class="fa-solid fa-quote-right"></i>
+        <p class="quote-text">"Rapidinho a gente termina essa página, é só copiar o código."</p>
+        <p class="quote-author">— A maior ilusão do projeto</p>
+      </div>
+
+      <div class="quote-box blue">
+        <i class="fa-solid fa-quote-right"></i>
+        <p class="quote-text">"Gente, eu não sei o que eu fiz, mas agora o site tá quebrado."</p>
+        <p class="quote-author">— O desespero da madrugada</p>
+      </div>
+
+      <div class="quote-box">
+        <i class="fa-solid fa-quote-right"></i>
+        <p class="quote-text">"Agora foi! (Mentira, não foi não)"</p>
+        <p class="quote-author">— Testando o sistema</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCERRAMENTO -->
+<section class="callout">
+  <div class="container">
+    <h2>Além do Código e do Design</h2>
+    <p>O desenvolvimento deste projeto foi muito mais do que apenas entregar um trabalho acadêmico. Trouxe aprendizado técnico valioso, mostrou a força da colaboração, da resolução de problemas em equipe e do comprometimento de todos nós. Chegar até aqui exigiu esforço, mas o resultado fala por si só.</p>
+    <a href="index.html" class="btn-outline">
+      Voltar para o Início <i class="fa-solid fa-house" style="margin-left: 8px;"></i>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <img src="./Guia de estilo Site CPS _ Componentes em HTML_files/logo-cps-2022.svg" alt="Centro Paula Souza" style="height: 80px; width: auto;">
+      <img src="etec_ra_metropolitana_sp_capital_parte01_dra_maria_augusta_saraiva_cor.png" alt="Etec Dra. Maria Augusta Saraiva" style="height: 80px; width: auto;">
+    </div>
+    <p class="footer-text">Projeto Colaborativo · ETEC · Construído com suor, código e design (dentro dos padrões institucionais!).</p>
+  </div>
+</footer>
+
+<script>
+  // Lightbox Logic
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  function openLightbox(element) {
+    const imgSrc = element.querySelector('img').src;
+    lightboxImg.src = imgSrc;
+    lightbox.classList.add('active');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+  }
+
+  // Close lightbox when clicking outside the image
+  lightbox.addEventListener('click', function(e) {
+    if(e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  // ESC to close
+  document.addEventListener('keydown', function(e) {
+    if(e.key === 'Escape' && lightbox.classList.contains('active')) {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>
